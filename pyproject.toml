@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptomessage"
+version = "1.0.0"
+description = "End-to-end encrypted desktop chat (pygame-ce UI, Firebase Realtime Database as a dumb message relay)."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "gabrielcdb" }]
+requires-python = ">=3.10"
+dependencies = [
+    "pygame-ce>=2.5",
+    "cryptography>=42",
+    "requests>=2.31",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Communications :: Chat",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+cryptomessage = "cryptomessage.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cryptomessage = ["assets/*.png"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network'"
+markers = [
+    "network: talks to a real Firebase Realtime Database (needs CRYPTOMESSAGE_FIREBASE_URL); deselected by default",
+]
